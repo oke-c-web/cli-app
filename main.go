@@ -5,50 +5,60 @@ import (
 	"strings"
 )
 
-func main() {
-	var conferecseName = "Go_conferecse"
-	const conferecseTicket = 50
-	var remaningTicket uint= 50
-	bookings := []string{}
+func main()  {
+	var (
+		conferenceName = "LEARN2EARN"
+		conferenceTicket = 204
+		remainingTicket = 204
+		bookings = []string {}
+	)
 
-	fmt.Printf("Welcome to our: %v \n", conferecseName)
-	fmt.Printf("In this our: %v we have %v: ticket to booke \n", conferecseName, conferecseTicket)
-	fmt.Printf("And %vticket is remaninng \n", remaningTicket)
-	fmt.Print("Get your ticket for the conferecse \n")
-    
+	fmt.Printf("WELCOME TO OUR %v CONFERENCE IN THIS CONFERENCE WE HAVE %v NUMBER OF TICKET AND %v NUMBER IS REMAINING \n", conferenceName, conferenceTicket, remainingTicket)
+	fmt.Print("GET YOUR OWN TICKET NOW \n")
+
 	for {
 
-	var firstName string
-	var lastName string
-	var email string
-	var Ticket uint
+	 var (
+	    firstName string
+		lastName string
+		emailAdress string
+		userTicket int
+	 )
 
-	fmt.Println("FIRST NAME:")
-	fmt.Scan(&firstName)
+	 fmt.Print("ENTER YOUR FIRST NAME: \n ")
+	 fmt.Scan(&firstName)
 
-	fmt.Println("LAST NAME:")
-	fmt.Scan(&lastName)
+	 fmt.Print("ENTER YOUR LAST NAME: \n")
+	 fmt.Scan(&lastName)
 
-	fmt.Println("YOUR EMAIL:")
-	fmt.Scan(&email)
+	 fmt.Print("ENTER YOUR EMAIL ADRESS: \n")
+	 fmt.Scan(&emailAdress)
 
-	fmt.Println("HOW MANY TICKET:")
-	fmt.Scan(&Ticket)
-	remaningTicket = remaningTicket - Ticket
-	bookings = append(bookings,firstName+" "+lastName)
+	 fmt.Print("HOW MANY TICKET ARE YOU BOOKING : \n")
+	 fmt.Scan(&userTicket)
 
-	fmt.Printf("THANK YOU FOR BOOKING WITH  US SIR/MA %v %v \n", firstName,lastName)
-	fmt.Print("See you in the conferencse \n")
-	fmt.Printf("%v ticket is remaninig for the %v \n", remaningTicket, conferecseName)
+	 if  userTicket <= remainingTicket {
 
-	firstNames := []string{}
-	for _, booking := range bookings {
-		names := strings.Fields(booking)
-		firstNames =append(firstNames, names[0])
+		remainingTicket = remainingTicket - userTicket
+		bookings = append(bookings, firstName+" "+lastName)
+
+		fmt.Print("THANK YOU FOR BOOKING WE US YOU WILL RECVE AN EMAIL FROM US \n")
+		fmt.Printf("WE HAVE %v TICKET REMAINING \n", remainingTicket)
+
+		var firstNames = []string{}
+		for _, booking := range bookings {
+			names := strings.Fields(booking)
+			firstNames = append(firstNames, names[0])
+		}
+		fmt.Printf("THESE ARE ALL THE BOOKING LIST:  %v \n", firstNames)
+
+		if remainingTicket == 0 {
+			fmt.Print("OUR CONFERENCE TICKET HAVE BEEN BOOKET ALL SEE YOU NEXT YEAR \n")
+			break
+		}
+	 }else{
+		fmt.Print("INVALID TICKET NEEDED \n")
+	 }
+
 	}
-	fmt.Printf("These is the first name on the booking list : %v\n", firstNames)
-	}
-
 }
-
-
