@@ -25,7 +25,7 @@ func main() {
 
 		if isValidName && isValidEmail && isValidTicket {
 
-			remainingTicket,bookings := helper.GetBookingList(userTicket,firstName,lastName,bookings,remainingTicket)
+			remainingTicket,bookings = helper.GetBookingList(userTicket,firstName,lastName,bookings,remainingTicket)
 
 			fmt.Printf("THANK YOU %v! WE WILL SEND A CONFIRMATION TO %v\n", firstName, emailAddress)
 			fmt.Printf("WE HAVE %v TICKETS REMAINING\n", remainingTicket)
